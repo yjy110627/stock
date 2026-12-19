@@ -1,0 +1,1365 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="钢化膜库存">
+<title>钢化膜库存管理系统</title>
+
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{
+  --bg:#f4f5f7; --card:#fff; --line:#e7e9ee; --ink:#1f2328; --ink2:#6b7280; --ink3:#98a1b0;
+  --pri:#2563eb; --pri-d:#1d4ed8; --ok:#16a34a; --warn:#dc2626; --amber:#d97706;
+  --r:12px; --sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+}
+body{
+  font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink);
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  outline:none;transition:border-color .15s,box-shadow .15s;
+  font-size:16px; /* iOS 上小于 16px 会在聚焦时自动放大页面 */
+}
+@media(min-width:780px){ input,select,textarea{font-size:15px} }
+input:focus,select,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+select{background:#fff}
+textarea{resize:vertical;min-height:96px;font-family:ui-monospace,Consolas,monospace;font-size:16px;line-height:1.45}
+@media(min-width:780px){ textarea{font-size:12px} }
+
+/* ---- topbar ---- */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;background:#fff;border-bottom:1px solid var(--line);
+}
+.wrap{max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font-size:17px;font-weight:700;
+}
+.brand .t1{font-size:15px;font-weight:650;letter-spacing:.2px;line-height:1.2}
+.brand .t2{font-size:11px;color:var(--ink3);line-height:1.3;margin-top:1px}
+.brand .t2.ok{color:var(--ok)} .brand .t2.err{color:var(--warn)} .brand .t2.busy{color:var(--amber)}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+  background:#f3f4f6;color:var(--ink2);flex:0 0 auto;
+}
+.icon-btn:active{background:#e5e7eb}
+.icon-btn.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- tabs ---- */
+nav.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:#fff;
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+}
+nav.tabs button{
+  flex:1;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:11px;color:var(--ink3);position:relative;
+}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--pri)}
+nav.tabs button .badge{
+  position:absolute;top:3px;margin-left:26px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  background:var(--warn);color:#fff;font-size:10px;line-height:16px;text-align:center;display:none;
+}
+nav.tabs button .badge.show{display:block}
+@media(min-width:780px){
+  body{padding-bottom:0}
+  .topbar{position:relative;top:auto}
+  nav.tabs{position:sticky;top:0;border-top:0;border-bottom:1px solid var(--line);max-width:1120px;margin:0 auto;border-radius:0}
+  nav.tabs button{flex-direction:row;gap:7px;font-size:14px;padding:13px 0}
+  nav.tabs button .ic{font-size:16px}
+  nav.tabs button .badge{position:static;margin:0}
+}
+
+/* ---- layout ---- */
+main{padding:12px 14px 24px}
+.view{display:none;animation:fade .18s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---- stats ---- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:var(--r);padding:10px 8px;text-align:center;box-shadow:var(--sh)}
+.stat b{display:block;font-size:19px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--ink3)}
+.stat.warn b{color:var(--warn)}
+.stat.ok b{color:var(--ok)}
+
+/* ---- toolbar ---- */
+.toolbar{display:flex;gap:8px;margin-bottom:10px}
+.toolbar input{flex:1;min-width:0}
+.toolbar select{width:118px;flex:0 0 auto;padding:10px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:13px;color:var(--ink2);white-space:nowrap;
+}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+
+/* ---- sku card ---- */
+.list{display:flex;flex-direction:column;gap:9px}
+@media(min-width:780px){ .list{display:grid;grid-template-columns:1fr 1fr;gap:10px} }
+.sku{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:12px 13px;position:relative;overflow:hidden}
+.sku.low::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--warn)}
+.sku .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sku .nm{min-width:0}
+.sku .b{font-size:11px;color:#fff;background:#64748b;border-radius:5px;padding:1px 7px;display:inline-block;margin-right:6px;vertical-align:1px}
+.sku .m{font-size:15px;font-weight:650;word-break:break-word}
+.sku .sp{font-size:12px;color:var(--ink3);margin-top:2px;word-break:break-word}
+.sku .qty{text-align:right;flex:0 0 auto}
+.sku .qty b{font-size:24px;font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
+.sku .qty.low b{color:var(--warn)}
+.sku .qty span{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+.sku .bar{height:5px;border-radius:3px;background:#eef0f4;margin:10px 0 8px;overflow:hidden}
+.sku .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .3s}
+.sku .bar i.low{background:linear-gradient(90deg,#f87171,#dc2626)}
+.sku .meta{display:flex;gap:12px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.sku .meta em{font-style:normal;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.sku .ops{display:flex;gap:7px;margin-top:11px}
+.sku .ops button{
+  flex:1;padding:7px 0;border-radius:8px;background:#f3f4f6;font-size:13px;color:var(--ink2);font-weight:550;
+}
+.sku .ops button:active{background:#e5e7eb}
+.sku .ops .out{background:#eff6ff;color:#1d4ed8}
+.sku .ops .in{background:#f0fdf4;color:#15803d}
+.empty{text-align:center;padding:48px 20px;color:var(--ink3)}
+.empty .big{font-size:40px;margin-bottom:10px;opacity:.5}
+.empty p{margin:0 0 14px;font-size:14px}
+
+/* ---- generic card ---- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 12px;font-size:14px;font-weight:650;display:flex;align-items:center;gap:7px}
+.card h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--pri)}
+.hint{font-size:12px;color:var(--ink3);line-height:1.6}
+.hint b{color:var(--ink2)}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px;font-weight:550}
+.field-row{display:flex;gap:9px}
+.field-row .field{flex:1;min-width:0}
+button.primary{background:var(--pri);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px}
+button.primary:active{background:var(--pri-d)}
+button.primary.block{display:block;width:100%;margin-top:4px}
+button.ghost{background:#fff;border:1px solid var(--line);padding:10px 15px;border-radius:10px;font-size:14px;color:var(--ink2)}
+button.ghost:active{background:#f3f4f6}
+button.danger{background:#fef2f2;color:var(--warn);padding:10px 15px;border-radius:10px;font-size:14px;border:1px solid #fecaca}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > button{flex:1;min-width:104px}
+
+/* ---- segmented ---- */
+.seg{display:flex;background:#eceef2;border-radius:11px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:9px 0;border-radius:9px;font-size:14px;color:var(--ink2);font-weight:550;transition:.15s}
+.seg button.on{background:#fff;color:var(--pri);font-weight:650;box-shadow:0 1px 3px rgba(16,24,40,.12)}
+
+/* ---- picker ---- */
+.picker{position:relative}
+.suggest{
+  position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid var(--line);
+  border-radius:10px;box-shadow:0 12px 28px rgba(16,24,40,.14);max-height:260px;overflow:auto;display:none;
+}
+.suggest.show{display:block}
+.suggest div{padding:10px 12px;font-size:14px;border-bottom:1px solid #f2f3f6;display:flex;justify-content:space-between;gap:10px}
+.suggest div:last-child{border-bottom:0}
+.suggest div:active{background:#f3f4f6}
+.suggest div span{color:var(--ink3);font-size:12px;flex:0 0 auto}
+.picked{display:none;align-items:center;gap:10px;background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.picked.show{display:flex}
+.picked .t{flex:1;min-width:0;font-size:14px}
+.picked .t small{display:block;color:#3b82f6;font-size:11px}
+.picked .x{width:26px;height:26px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+
+/* ---- move log ---- */
+.log{display:flex;flex-direction:column;gap:8px}
+.log .it{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:11px 13px;display:flex;gap:11px;align-items:center}
+.log .tag{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto;
+}
+.log .tag.in{background:#f0fdf4;color:#15803d}
+.log .tag.out{background:#eff6ff;color:#1d4ed8}
+.log .tag.adjust{background:#fffbeb;color:#b45309}
+.log .bd{flex:1;min-width:0}
+.log .bd .n{font-size:14px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .bd .s{font-size:11.5px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .qt{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.log .qt.in{color:var(--ok)} .log .qt.out{color:var(--pri)} .log .qt.adjust{color:var(--amber)}
+
+/* ---- fab ---- */
+.fab{
+  position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;
+  width:54px;height:54px;border-radius:18px;background:var(--pri);color:#fff;font-size:26px;
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,99,235,.38);
+}
+.fab:active{transform:scale(.94)}
+@media(min-width:780px){
+  main{padding:12px 16px 32px}
+  .fab{bottom:24px;right:max(16px,calc((100vw - 1120px) / 2 + 16px))}
+}
+
+/* ---- modal ---- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal .sheet{
+  background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto;animation:up .22s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:780px){ .modal{align-items:center} .modal .sheet{border-radius:16px} }
+.modal h2{margin:0 0 14px;font-size:17px;font-weight:650}
+.modal .actions{display:flex;gap:9px;margin-top:16px}
+.modal .actions button{flex:1}
+
+/* ---- toast ---- */
+#toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:rgba(17,24,39,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;
+  z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- sync ---- */
+.dot{width:7px;height:7px;border-radius:50%;background:#d1d5db;display:inline-block;margin-right:5px;vertical-align:1px}
+.dot.ok{background:var(--ok)} .dot.err{background:var(--warn)} .dot.busy{background:var(--amber);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed #f0f1f4}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--ink3)}
+.kv b{font-weight:550;font-variant-numeric:tabular-nums;max-width:60%;text-align:right;word-break:break-all}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <div>
+        <div class="t1">钢化膜库存管理</div>
+        <div class="t2" id="syncTip">本地模式 · 未连接</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnQuickSync" title="立即同步">⟳</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-v="stock" class="on"><span class="ic">▦</span>库存</button>
+  <button data-v="move"><span class="ic">⇄</span>出入库</button>
+  <button data-v="log"><span class="ic">☰</span>流水</button>
+  <button data-v="sync"><span class="ic">⛁</span>同步<span class="badge" id="pendingBadge">0</span></button>
+</nav>
+
+<main class="wrap">
+
+  <!-- ========== 库存 ========== -->
+  <section class="view on" id="view-stock">
+    <div class="stats">
+      <div class="stat"><b id="stSku">0</b><span>型号数</span></div>
+      <div class="stat ok"><b id="stStock">0</b><span>总剩余</span></div>
+      <div class="stat"><b id="stOut">0</b><span>已出库</span></div>
+      <div class="stat warn"><b id="stWarn">0</b><span>待补货</span></div>
+    </div>
+    <div class="toolbar">
+      <input id="q" placeholder="搜索 品牌 / 型号 / 规格" autocomplete="off">
+      <select id="sort">
+        <option value="time">最近更新</option>
+        <option value="stock">剩余最少</option>
+        <option value="out">出货最多</option>
+        <option value="brand">品牌型号</option>
+      </select>
+    </div>
+    <div class="chips" id="brandChips"></div>
+    <div class="list" id="stockList"></div>
+  </section>
+
+  <!-- ========== 出入库 ========== -->
+  <section class="view" id="view-move">
+    <div class="seg" id="kindSeg">
+      <button data-k="out" class="on">出库</button>
+      <button data-k="in">入库</button>
+      <button data-k="adjust">盘点</button>
+    </div>
+    <div class="card">
+      <div class="field picker">
+        <label id="pickLabel">选择商品</label>
+        <input id="mvSearch" placeholder="输入品牌或型号搜索…" autocomplete="off" enterkeyhint="search">
+        <div class="suggest" id="mvSuggest"></div>
+      </div>
+      <div class="picked" id="mvPicked"></div>
+      <div class="field-row">
+        <div class="field"><label id="qtyLabel">出库数量</label><input id="mvQty" type="number" inputmode="numeric" min="1" value="1"></div>
+        <div class="field"><label>单价（可选）</label><input id="mvPrice" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>
+      </div>
+      <div class="field"><label>备注</label><input id="mvNote" placeholder="客户 / 订单号 / 说明"></div>
+      <button class="primary block" id="btnMove">确认提交</button>
+    </div>
+    <div class="card">
+      <h3>最近操作</h3>
+      <div class="log" id="recentLog"></div>
+    </div>
+  </section>
+
+  <!-- ========== 流水 ========== -->
+  <section class="view" id="view-log">
+    <div class="seg" id="logSeg">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="out">出库</button>
+      <button data-f="in">入库</button>
+      <button data-f="adjust">盘点</button>
+    </div>
+    <div class="log" id="logList"></div>
+  </section>
+
+  <!-- ========== 同步 ========== -->
+  <section class="view" id="view-sync">
+    <div class="card">
+      <h3>同步方式</h3>
+      <div class="seg" id="modeSeg" style="margin-bottom:8px">
+        <button data-m="gist">GitHub 同步</button>
+        <button data-m="lan">局域网</button>
+      </div>
+      <p class="hint" id="modeHint" style="margin:0"></p>
+    </div>
+
+    <div class="card" id="cardGist">
+      <h3>GitHub 同步</h3>
+      <div class="field">
+        <label>访问令牌 token</label>
+        <input id="cfgGistToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label>云端空间 ID</label>
+        <div class="row">
+          <input id="cfgGistId" placeholder="留空 → 点下方「创建空间」" autocomplete="off" spellcheck="false" style="flex:1">
+          <button class="ghost" id="btnGistCopy" style="flex:0 0 auto;min-width:72px">复制</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="ghost" id="btnGistCreate">创建空间</button>
+        <button class="ghost" id="btnGistTest">测试连接</button>
+      </div>
+      <button class="primary block" id="btnGistSync">立即同步</button>
+      <div style="margin-top:12px">
+        <div class="kv"><span>连接状态</span><b id="kvGistState">未配置</b></div>
+        <div class="kv"><span>上次同步</span><b id="kvGistLast">—</b></div>
+        <div class="kv"><span>本地记录</span><b id="kvGistCount">—</b></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0">
+        数据存在你自己 GitHub 的私密 gist 里（不公开、不进搜索结果），别人拿不到。
+        配好第一台后点「复制」，把那一串粘到第二台手机的 token 框里，会自动拆好。
+      </p>
+    </div>
+
+    <div class="card" id="cardLan">
+      <h3>局域网同步（电脑开着时用）</h3>
+      <div class="field">
+        <label>同步服务地址</label>
+        <input id="cfgServer" placeholder="http://192.168.1.10:8787" autocomplete="off">
+      </div>
+      <div class="row">
+        <button class="ghost" id="btnTest">测试连接</button>
+        <button class="primary" id="btnSyncNow">立即同步</button>
+      </div>
+      <div style="margin-top:12px">
+        <div class="kv"><span>连接状态</span><b id="kvState">未连接</b></div>
+        <div class="kv"><span>上次同步</span><b id="kvLast">—</b></div>
+        <div class="kv"><span>同步进度</span><b id="kvSeq">0</b></div>
+        <div class="kv"><span>本机设备号</span><b id="kvDev">—</b></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0">
+        同一 Wi-Fi 下，把电脑上「启动服务器.bat」黑窗口里显示的地址填进来即可。三端（安卓 / 电脑 / 网页）填同一个地址，数据自动互通。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>手动同步（不需要任何配置）</h3>
+      <p class="hint" style="margin:0 0 10px">录完东西点「生成同步码」，发给另一台手机粘贴导入，两台就一样了。双向各做一次即可完全一致。</p>
+      <div class="row" style="margin-bottom:10px">
+        <button class="ghost" id="btnExportCode">生成同步码</button>
+        <button class="ghost" id="btnShareCode">直接发微信</button>
+      </div>
+      <textarea id="codeBox" placeholder="点「生成同步码」导出本机数据；或粘贴对方发来的同步码后点下面「导入同步码」"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" id="btnCopyCode" style="flex:1">复制</button>
+        <button class="primary" id="btnImportCode" style="flex:2">导入同步码</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>数据备份 / 恢复</h3>
+      <div class="row">
+        <button class="ghost" id="btnExportFile">导出 JSON 文件</button>
+        <button class="ghost" id="btnImportFile">导入 JSON 文件</button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+      <div style="margin-top:12px">
+        <div class="kv"><span>本地记录条数</span><b id="kvOps">0</b></div>
+        <div class="kv"><span>本地占用</span><b id="kvSize">0 KB</b></div>
+      </div>
+      <button class="danger block" id="btnClear" style="margin-top:12px">清空本机数据</button>
+    </div>
+  </section>
+
+</main>
+
+<button class="fab" id="btnAdd" title="新增型号">＋</button>
+
+<div class="modal" id="modal"><div class="sheet" id="modalSheet"></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ============================================================
+ * 钢化膜库存管理系统 · 单文件前端
+ * 数据模型：操作日志（op log）追加式，三端合并后重放得到当前状态
+ *   op = { id, t, dev, type, data }
+ *   type: sku.put | sku.del | move
+ * 库存数量全部由 move 流水派生，天然抗并发覆盖
+ * ============================================================ */
+
+/* ---------- 工具 ---------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
+const uid = () => {
+  try { if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+};
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const money = n => (Math.round(num(n) * 100) / 100).toFixed(2);
+const p2 = n => String(n).padStart(2, '0');
+const fmtShort = ts => { const d = new Date(num(ts, Date.now())); return p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+const fmtFull = ts => { const d = new Date(num(ts, Date.now())); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; for (let i = 0; i < b.length; i++) x += String.fromCharCode(b[i]); return btoa(x); };
+const b64d = s => { const x = atob(s.replace(/\s+/g, '')); const b = new Uint8Array(x.length); for (let i = 0; i < x.length; i++) b[i] = x.charCodeAt(i); return new TextDecoder().decode(b); };
+
+let toastTimer = 0;
+function toast(msg, ms) {
+  let el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2200);
+}
+
+/* ---------- 存储 ---------- */
+const K = { ops: 'gm.ops.v1', seq: 'gm.seq.v1', cfg: 'gm.cfg.v1', dev: 'gm.dev.v1' };
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('本机存储写入失败：' + e.message, 3200); } }
+
+const DB = {
+  ops: lsGet(K.ops, []),
+  seq: num(lsGet(K.seq, 0), 0),
+  cfg: Object.assign({
+    server: '', auto: true, lastSync: 0, brand: '',
+    mode: 'gist', gistToken: '', gistId: '', gistEtag: '', gistLast: 0
+  }, lsGet(K.cfg, {})),
+  dev: (function () { let d = lsGet(K.dev, null); if (!d) { d = uid(); lsSet(K.dev, d); } return d; })(),
+  saveOps() { lsSet(K.ops, this.ops); },
+  saveCfg() { lsSet(K.cfg, this.cfg); },
+  saveSeq() { lsSet(K.seq, this.seq); }
+};
+if (!DB.cfg.server && /^https?:$/.test(location.protocol)) DB.cfg.server = location.origin;
+
+/* 已推送到云端的 op id，避免重复上传 */
+const PUSHED = new Set(lsGet('gm.pushed.v1', []));
+function markPushed(ids) {
+  for (let i = 0; i < ids.length; i++) PUSHED.add(ids[i]);
+  lsSet('gm.pushed.v1', Array.from(PUSHED));
+}
+
+function pushOp(type, data) {
+  const op = { id: uid(), t: Date.now(), dev: DB.dev, type: type, data: data };
+  DB.ops.push(op);
+  DB.saveOps();
+  return op;
+}
+
+/* ---------- 状态派生 ---------- */
+let VIEW = { skus: new Map(), moves: [] };
+let STAT = { skuCount: 0, stock: 0, out: 0, warn: 0, gmv: 0 };
+
+function project() {
+  const ops = DB.ops.slice().sort((a, b) => (a.t - b.t) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const map = new Map();
+  const moveById = new Map();
+  for (let i = 0; i < ops.length; i++) {
+    const op = ops[i];
+    if (!op || !op.data) continue;
+    if (op.type === 'sku.put') {
+      const prev = map.get(op.data.id) || { id: op.data.id };
+      const merged = Object.assign({}, prev, op.data);
+      merged._del = false;
+      merged._t = op.t;
+      map.set(op.data.id, merged);
+    } else if (op.type === 'sku.del') {
+      const prev = map.get(op.data.id) || { id: op.data.id, brand: '', model: '' };
+      const merged = Object.assign({}, prev, { _del: true, _t: op.t });
+      map.set(op.data.id, merged);
+    } else if (op.type === 'move') {
+      moveById.set(op.data.id, op.data);
+    }
+  }
+  const moves = Array.from(moveById.values());
+  map.forEach(s => { s.in = 0; s.out = 0; s.adj = 0; s.gmv = 0; });
+  for (let i = 0; i < moves.length; i++) {
+    const m = moves[i];
+    const s = map.get(m.sku);
+    if (!s) continue;
+    const q = num(m.qty, 0);
+    if (m.kind === 'in') s.in += q;
+    else if (m.kind === 'out') { s.out += q; s.gmv += q * num(m.price, 0); }
+    else if (m.kind === 'adjust') s.adj += q;
+  }
+  map.forEach(s => { s.stock = s.in - s.out + s.adj; });
+  moves.sort((a, b) => (b.at - a.at) || (a.id < b.id ? 1 : -1));
+  VIEW = { skus: map, moves: moves };
+
+  let sc = 0, st = 0, ot = 0, wn = 0, gmv = 0;
+  map.forEach(s => {
+    if (s._del) return;
+    sc++; st += s.stock; ot += s.out; gmv += s.gmv;
+    if (s.stock <= num(s.warn, 5)) wn++;
+  });
+  STAT = { skuCount: sc, stock: st, out: ot, warn: wn, gmv: gmv };
+  return VIEW;
+}
+
+/* ---------- 状态 ---------- */
+const state = { view: 'stock', brand: '', sort: 'time', kind: 'out', pick: null, logFilter: 'all', syncing: false };
+
+/* ---------- 渲染：库存 ---------- */
+function liveSkus() {
+  const out = [];
+  VIEW.skus.forEach(s => { if (!s._del) out.push(s); });
+  return out;
+}
+
+function renderStats() {
+  $('#stSku').textContent = STAT.skuCount;
+  $('#stStock').textContent = STAT.stock;
+  $('#stOut').textContent = STAT.out;
+  $('#stWarn').textContent = STAT.warn;
+  const b = $('#pendingBadge');
+  if (STAT.warn > 0) { b.textContent = STAT.warn; b.classList.add('show'); } else b.classList.remove('show');
+}
+
+function renderChips() {
+  const set = new Set();
+  liveSkus().forEach(s => { if (s.brand) set.add(s.brand); });
+  const brands = Array.from(set).sort((a, b) => a.localeCompare(b, 'zh'));
+  let html = '<button class="chip' + (state.brand === '' ? ' on' : '') + '" data-b="">全部型号</button>';
+  brands.forEach(b => {
+    html += '<button class="chip' + (state.brand === b ? ' on' : '') + '" data-b="' + esc(b) + '">' + esc(b) + '</button>';
+  });
+  $('#brandChips').innerHTML = html;
+}
+
+function renderStock() {
+  const q = ($('#q').value || '').trim().toLowerCase();
+  let items = liveSkus().filter(s => {
+    if (state.brand && s.brand !== state.brand) return false;
+    if (!q) return true;
+    return (s.brand || '').toLowerCase().indexOf(q) >= 0
+      || (s.model || '').toLowerCase().indexOf(q) >= 0
+      || (s.spec || '').toLowerCase().indexOf(q) >= 0
+      || (s.barcode || '').toLowerCase().indexOf(q) >= 0;
+  });
+  const sort = $('#sort').value;
+  items.sort((a, b) => {
+    if (sort === 'stock') return a.stock - b.stock;
+    if (sort === 'out') return b.out - a.out;
+    if (sort === 'brand') return (a.brand || '').localeCompare(b.brand || '', 'zh') || (a.model || '').localeCompare(b.model || '', 'zh');
+    return (b._t || 0) - (a._t || 0);
+  });
+
+  const box = $('#stockList');
+  if (!items.length) {
+    box.innerHTML = '<div class="empty"><div class="big">▦</div><p>' +
+      (DB.ops.length ? '没有匹配的型号' : '还没有录入任何钢化膜型号') +
+      '</p><button class="ghost" id="btnSeed">载入示例数据</button></div>';
+    return;
+  }
+  let html = '';
+  items.forEach(s => {
+    const warn = num(s.warn, 5);
+    const low = s.stock <= warn;
+    const total = Math.max(s.in, s.stock, 1);
+    const pct = Math.max(0, Math.min(100, Math.round(s.stock / total * 100)));
+    html += '<div class="sku' + (low ? ' low' : '') + '">' +
+      '<div class="hd"><div class="nm">' +
+      (s.brand ? '<span class="b">' + esc(s.brand) + '</span>' : '') +
+      '<div class="m">' + esc(s.model || '未命名型号') + '</div>' +
+      '<div class="sp">' + esc(s.spec || '—') + (num(s.price, 0) ? ' · ￥' + money(s.price) : '') + '</div>' +
+      '</div><div class="qty' + (low ? ' low' : '') + '"><b>' + s.stock + '</b><span>剩余</span></div></div>' +
+      '<div class="bar"><i class="' + (low ? 'low' : '') + '" style="width:' + pct + '%"></i></div>' +
+      '<div class="meta">' +
+      '<div>已出库 <em>' + s.out + '</em></div>' +
+      '<div>累计入库 <em>' + s.in + '</em></div>' +
+      (s.adj ? '<div>盘点调整 <em>' + (s.adj > 0 ? '+' : '') + s.adj + '</em></div>' : '') +
+      (s.barcode ? '<div>条码 <em>' + esc(s.barcode) + '</em></div>' : '') +
+      '</div>' +
+      '<div class="ops">' +
+      '<button class="out" data-act="out" data-id="' + esc(s.id) + '">出库</button>' +
+      '<button class="in" data-act="in" data-id="' + esc(s.id) + '">入库</button>' +
+      '<button data-act="edit" data-id="' + esc(s.id) + '">编辑</button>' +
+      '</div></div>';
+  });
+  box.innerHTML = html;
+}
+
+/* ---------- 渲染：出入库 ---------- */
+function renderPick() {
+  const p = state.pick;
+  const box = $('#mvPicked');
+  if (!p) { box.classList.remove('show'); box.innerHTML = ''; return; }
+  const s = VIEW.skus.get(p);
+  box.classList.add('show');
+  box.innerHTML = '<div class="t">' + esc((s && s.brand ? s.brand + ' · ' : '') + (s ? s.model : '已删除')) +
+    '<small>当前剩余 ' + (s ? s.stock : 0) + ' 件' + (s && s.spec ? ' · ' + esc(s.spec) : '') + '</small></div>' +
+    '<button class="x" id="btnUnpick">×</button>';
+  const un = $('#btnUnpick');
+  if (un) un.onclick = () => { state.pick = null; renderPick(); };
+}
+
+function searchSkus(q) {
+  q = (q || '').trim().toLowerCase();
+  const all = liveSkus();
+  if (!q) return all.slice(0, 12);
+  return all.filter(s =>
+    (s.brand || '').toLowerCase().indexOf(q) >= 0 ||
+    (s.model || '').toLowerCase().indexOf(q) >= 0 ||
+    (s.spec || '').toLowerCase().indexOf(q) >= 0 ||
+    (s.barcode || '').toLowerCase().indexOf(q) >= 0
+  ).slice(0, 20);
+}
+
+function renderSuggest(q) {
+  const box = $('#mvSuggest');
+  const list = searchSkus(q);
+  if (!list.length) {
+    box.innerHTML = '<div style="color:#98a1b0">没有匹配的型号，先去「库存」页新增</div>';
+    box.classList.add('show');
+    return;
+  }
+  box.innerHTML = list.map(s =>
+    '<div data-id="' + esc(s.id) + '"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+    (s.brand ? esc(s.brand) + ' · ' : '') + esc(s.model) + '</div><span>剩 ' + s.stock + '</span></div>'
+  ).join('');
+  box.classList.add('show');
+}
+
+function renderKindLabels() {
+  const k = state.kind;
+  $('#qtyLabel').textContent = k === 'out' ? '出库数量' : k === 'in' ? '入库数量' : '盘点后实际数量（差值自动计算）';
+  $$('#kindSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  $$('#logSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === state.logFilter));
+}
+
+/* ---------- 渲染：流水 ---------- */
+function moveHtml(m) {
+  const s = VIEW.skus.get(m.sku);
+  const name = s ? ((s.brand ? s.brand + ' · ' : '') + (s.model || '')) : '（已删除型号）';
+  const label = m.kind === 'in' ? '入' : m.kind === 'out' ? '出' : '盘';
+  const sign = m.kind === 'in' ? '+' : m.kind === 'out' ? '-' : (num(m.qty, 0) >= 0 ? '+' : '');
+  const note = [];
+  if (m.note) note.push(esc(m.note));
+  if (num(m.price, 0)) note.push('￥' + money(m.price) + '/件');
+  if (m.kind === 'adjust') note.push('盘点后 ' + num(m.after, 0) + ' 件');
+  note.push(fmtShort(m.at));
+  return '<div class="it">' +
+    '<div class="tag ' + esc(m.kind) + '">' + label + '</div>' +
+    '<div class="bd"><div class="n">' + esc(name) + '</div><div class="s">' + note.join(' · ') + '</div></div>' +
+    '<div class="qt ' + esc(m.kind) + '">' + sign + Math.abs(num(m.qty, 0)) + '</div>' +
+    '</div>';
+}
+
+function renderLog() {
+  const all = VIEW.moves;
+  const list = state.logFilter === 'all' ? all : all.filter(m => m.kind === state.logFilter);
+  const box = $('#logList');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty"><div class="big">☰</div><p>还没有出入库记录</p></div>';
+  } else {
+    box.innerHTML = list.slice(0, 500).map(moveHtml).join('');
+  }
+  const recent = VIEW.moves.slice(0, 5);
+  $('#recentLog').innerHTML = recent.length ? recent.map(moveHtml).join('') : '<div class="hint">暂无记录</div>';
+}
+
+/* ---------- 渲染：同步 ---------- */
+function renderSyncInfo() {
+  $('#kvOps').textContent = DB.ops.length + ' 条';
+  let bytes = 0;
+  try { bytes = new Blob([JSON.stringify(DB.ops)]).size; } catch (e) { bytes = JSON.stringify(DB.ops).length; }
+  $('#kvSize').textContent = (bytes / 1024).toFixed(1) + ' KB';
+  $('#kvDev').textContent = DB.dev.slice(0, 8);
+  $('#kvSeq').textContent = DB.seq;
+  $('#kvLast').textContent = DB.cfg.lastSync ? fmtFull(DB.cfg.lastSync) : '—';
+  if (document.activeElement !== $('#cfgServer')) $('#cfgServer').value = DB.cfg.server || '';
+
+  const mode = syncMode();
+  $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+  $('#cardGist').style.display = mode === 'gist' ? '' : 'none';
+  $('#cardLan').style.display = mode === 'lan' ? '' : 'none';
+  $('#modeHint').textContent = mode === 'gist'
+    ? '两台手机各自联网就能同步，不需要任何设备常开。数据存在你自己 GitHub 的私密 gist 里，永久免费。'
+    : '电脑跑着「启动服务器.bat」时可用，同一 Wi-Fi 下最快，零配置。电脑关机就同步不了。';
+
+  if (document.activeElement !== $('#cfgGistToken')) $('#cfgGistToken').value = DB.cfg.gistToken || '';
+  if (document.activeElement !== $('#cfgGistId')) $('#cfgGistId').value = DB.cfg.gistId || '';
+  $('#kvGistLast').textContent = DB.cfg.gistLast ? fmtFull(DB.cfg.gistLast) : '—';
+  $('#kvGistCount').textContent = DB.ops.length + ' 条 · 已推送 ' + PUSHED.size + ' 条';
+
+  const ready = syncConfigured();
+  const last = mode === 'gist' ? num(DB.cfg.gistLast, 0) : num(DB.cfg.lastSync, 0);
+  let txt;
+  if (state.syncing) txt = '正在同步…';
+  else if (!ready) txt = mode === 'gist' ? 'GitHub 未配置' : '局域网未配置';
+  else if (last) txt = '已同步 · ' + fmtShort(last);
+  else txt = '已配置 · 等待同步';
+  setTip(txt, state.syncing ? 'busy' : (ready && last ? 'ok' : ''));
+}
+
+function setTip(text, cls) {
+  const el = $('#syncTip');
+  el.textContent = text;
+  el.className = 't2' + (cls ? ' ' + cls : '');
+  const html = '<span class="dot ' + (cls || '') + '"></span>' + esc(text);
+  const a = $('#kvState'); if (a) a.innerHTML = html;
+  const b = $('#kvGistState'); if (b) b.innerHTML = html;
+}
+
+/* ---------- 总渲染 ---------- */
+function renderAll() {
+  renderStats();
+  renderChips();
+  renderStock();
+  renderPick();
+  renderKindLabels();
+  renderLog();
+  renderSyncInfo();
+}
+
+/* ---------- 新增 / 编辑 ---------- */
+function openSheet(html) { $('#modalSheet').innerHTML = html; $('#modal').classList.add('show'); }
+function closeSheet() { $('#modal').classList.remove('show'); $('#modalSheet').innerHTML = ''; }
+
+function openEdit(id) {
+  const s = id ? VIEW.skus.get(id) : null;
+  openSheet(
+    '<h2>' + (s ? '编辑型号' : '新增型号') + '</h2>' +
+    '<div class="field-row">' +
+    '<div class="field"><label>品牌</label><input id="f_brand" placeholder="闪魔 / 倍思 / 图拉斯" value="' + esc(s ? s.brand : '') + '"></div>' +
+    '<div class="field"><label>适配机型</label><input id="f_model" placeholder="iPhone 15 Pro" value="' + esc(s ? s.model : '') + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>规格</label><input id="f_spec" placeholder="高清防指纹 0.33mm" value="' + esc(s ? s.spec : '') + '"></div>' +
+    '<div class="field-row">' +
+    '<div class="field"><label>售价</label><input id="f_price" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="' + (s && s.price != null ? esc(s.price) : '') + '"></div>' +
+    '<div class="field"><label>成本</label><input id="f_cost" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="' + (s && s.cost != null ? esc(s.cost) : '') + '"></div>' +
+    '<div class="field"><label>预警线</label><input id="f_warn" type="number" inputmode="numeric" placeholder="5" value="' + esc(s ? s.warn : 5) + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>条码 / 货号</label><input id="f_barcode" placeholder="可选" value="' + esc(s ? s.barcode : '') + '"></div>' +
+    (!s ? '<div class="field"><label>首批入库数量</label><input id="f_init" type="number" inputmode="numeric" placeholder="0" value=""></div>' : '') +
+    '<div class="field"><label>备注</label><input id="f_note" placeholder="可选" value="' + esc(s ? s.note : '') + '"></div>' +
+    '<div class="actions">' +
+    (s ? '<button class="danger" id="btnDel">删除</button>' : '') +
+    '<button class="ghost" id="btnCancel">取消</button>' +
+    '<button class="primary" id="btnSave">保存</button>' +
+    '</div>'
+  );
+  $('#btnCancel').onclick = closeSheet;
+  $('#btnSave').onclick = () => saveSku(s ? s.id : null);
+  if (s) $('#btnDel').onclick = () => delSku(s.id);
+  const first = $('#f_brand');
+  if (first) setTimeout(() => first.focus(), 60);
+}
+
+function saveSku(id) {
+  const brand = $('#f_brand').value.trim();
+  const model = $('#f_model').value.trim();
+  if (!model) { toast('适配机型不能为空'); return; }
+  const data = {
+    id: id || uid(),
+    brand: brand,
+    model: model,
+    spec: $('#f_spec').value.trim(),
+    price: num($('#f_price').value, 0),
+    cost: num($('#f_cost').value, 0),
+    warn: num($('#f_warn').value, 5),
+    barcode: $('#f_barcode').value.trim(),
+    note: $('#f_note').value.trim(),
+    createdAt: id ? (VIEW.skus.get(id) || {}).createdAt || Date.now() : Date.now()
+  };
+  pushOp('sku.put', data);
+  if (!id) {
+    const init = num($('#f_init') ? $('#f_init').value : 0, 0);
+    if (init > 0) {
+      pushOp('move', { id: uid(), sku: data.id, kind: 'in', qty: init, price: data.cost, note: '首批入库', at: Date.now(), dev: DB.dev });
+    }
+  }
+  closeSheet();
+  project(); renderAll();
+  toast(id ? '已保存' : '已新增');
+}
+
+function delSku(id) {
+  const s = VIEW.skus.get(id);
+  if (!confirm('确认删除「' + ((s && s.brand ? s.brand + ' ' : '') + (s ? s.model : '')) + '」？\n历史出入库流水会保留。')) return;
+  pushOp('sku.del', { id: id });
+  closeSheet();
+  project(); renderAll();
+  toast('已删除');
+}
+
+/* ---------- 出入库提交 ---------- */
+function submitMove() {
+  const id = state.pick;
+  if (!id) { toast('请先选择商品'); $('#mvSearch').focus(); return; }
+  const s = VIEW.skus.get(id);
+  if (!s || s._del) { toast('该型号已删除'); return; }
+  const price = num($('#mvPrice').value, 0);
+  const note = $('#mvNote').value.trim();
+  const kind = state.kind;
+
+  if (kind === 'adjust') {
+    const target = num($('#mvQty').value, NaN);
+    if (!Number.isFinite(target) || target < 0) { toast('请输入盘点后的实际数量'); return; }
+    const diff = target - s.stock;
+    if (diff === 0) { toast('数量无变化'); return; }
+    pushOp('move', { id: uid(), sku: id, kind: 'adjust', qty: diff, after: target, price: 0, note: note || '盘点调整', at: Date.now(), dev: DB.dev });
+    toast('盘点完成，调整 ' + (diff > 0 ? '+' : '') + diff);
+  } else {
+    const qty = num($('#mvQty').value, 0);
+    if (!(qty > 0)) { toast('请输入数量'); return; }
+    if (kind === 'out' && qty > s.stock) {
+      if (!confirm('当前剩余仅 ' + s.stock + ' 件，本次出库 ' + qty + ' 件。\n继续会产生负库存，确定吗？')) return;
+    }
+    pushOp('move', { id: uid(), sku: id, kind: kind, qty: qty, price: price, note: note, at: Date.now(), dev: DB.dev });
+    toast((kind === 'out' ? '已出库 ' : '已入库 ') + qty + ' 件');
+  }
+  $('#mvQty').value = 1;
+  $('#mvPrice').value = '';
+  $('#mvNote').value = '';
+  project(); renderAll();
+  if (DB.cfg.auto && syncConfigured()) scheduleSync(syncMode() === 'gist' ? 4000 : 1200);
+}
+
+/* ---------- 同步 ---------- */
+async function fetchJSON(url, opts, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs || 15000);
+  try {
+    const res = await fetch(url, Object.assign({ signal: ctrl.signal }, opts || {}));
+    const text = await res.text();
+    let data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+    if (!res.ok) {
+      const m = (data && (data.error || data.message || data.hint || data.details)) || text.slice(0, 160) || ('HTTP ' + res.status);
+      throw new Error(typeof m === 'string' ? m : ('HTTP ' + res.status));
+    }
+    return data;
+  } finally { clearTimeout(timer); }
+}
+
+function mergeOps(incoming) {
+  const known = new Set(DB.ops.map(o => o.id));
+  let added = 0;
+  for (let i = 0; i < incoming.length; i++) {
+    const op = incoming[i];
+    if (!op || !op.id || !op.type || !op.data) continue;
+    if (known.has(op.id)) continue;
+    known.add(op.id);
+    DB.ops.push(op);
+    added++;
+  }
+  if (added) { DB.saveOps(); project(); renderAll(); }
+  return added;
+}
+
+/* ---- 同步调度 ---- */
+function syncMode() { return DB.cfg.mode === 'lan' ? 'lan' : 'gist'; }
+
+const GIST_MARK = '钢化膜库存同步（请勿删除）';
+const GIST_FILE = 'stock.json';
+const GH_API = (function () {
+  try { return localStorage.getItem('gm.apiBase') || 'https://api.github.com'; }
+  catch (e) { return 'https://api.github.com'; }
+})();
+
+function gistCfg() {
+  return {
+    token: (DB.cfg.gistToken || '').trim(),
+    id: (DB.cfg.gistId || '').trim()
+  };
+}
+function gistReady() { const c = gistCfg(); return !!(c.token && c.id); }
+function syncConfigured() { return syncMode() === 'gist' ? gistReady() : !!DB.cfg.server; }
+function gistHeaders(c) {
+  return {
+    Authorization: 'Bearer ' + c.token,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'content-type': 'application/json'
+  };
+}
+function beginSync() { state.syncing = true; $('#btnQuickSync').classList.add('spin'); renderSyncInfo(); }
+function endSync() { state.syncing = false; $('#btnQuickSync').classList.remove('spin'); renderSyncInfo(); }
+function errMsg(e) { return (e && e.message ? e.message : String(e)).slice(0, 220); }
+
+async function syncNow(silent) {
+  if (state.syncing) return false;
+  return syncMode() === 'gist' ? gistSync(silent) : lanSync(silent);
+}
+
+/* ---- GitHub gist 同步：一个 token + 一个私密 gist 就是全部基建 ---- */
+async function gistRead(c) {
+  const headers = gistHeaders(c);
+  if (DB.cfg.gistEtag) headers['If-None-Match'] = DB.cfg.gistEtag;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const res = await fetch(GH_API + '/gists/' + encodeURIComponent(c.id), { headers, signal: ctrl.signal });
+    if (res.status === 304) return null; // 云端没变，不下载
+    if (!res.ok) {
+      let msg = 'HTTP ' + res.status;
+      try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
+      if (res.status === 401) msg = '令牌无效或已过期';
+      if (res.status === 404) msg = 'gist 不存在（ID 写错了，或令牌没有 gist 权限）';
+      throw new Error(msg);
+    }
+    const etag = res.headers.get('ETag');
+    if (etag) { DB.cfg.gistEtag = etag; DB.saveCfg(); }
+    const g = await res.json();
+    const f = g.files && g.files[GIST_FILE];
+    if (!f) return { ops: [], gist: g };
+    let text = f.content || '';
+    if (f.truncated && f.raw_url) {
+      const r2 = await fetch(f.raw_url, { headers: { Authorization: 'Bearer ' + c.token } });
+      text = await r2.text();
+    }
+    let obj = null;
+    try { obj = JSON.parse(text); } catch (e) {}
+    return { ops: obj && Array.isArray(obj.ops) ? obj.ops : [], gist: g };
+  } finally { clearTimeout(timer); }
+}
+
+async function gistPull(c) {
+  const r = await gistRead(c);
+  if (!r) return 0;
+  const added = mergeOps(r.ops);
+  markPushed(r.ops.map(o => o.id));
+  return added;
+}
+
+async function gistPush(c, force) {
+  const pending = DB.ops.filter(o => !PUSHED.has(o.id));
+  if (!pending.length && !force) return 0;
+  const payload = { v: 1, at: Date.now(), dev: DB.dev, ops: DB.ops };
+  const body = {};
+  body[GIST_FILE] = { content: JSON.stringify(payload) };
+  await fetchJSON(GH_API + '/gists/' + encodeURIComponent(c.id), {
+    method: 'PATCH',
+    headers: gistHeaders(c),
+    body: JSON.stringify({ files: body })
+  }, 40000);
+  markPushed(DB.ops.map(o => o.id));
+  DB.cfg.gistEtag = '';
+  DB.saveCfg();
+  return pending.length;
+}
+
+async function gistSync(silent) {
+  const c = gistCfg();
+  if (!c.token || !c.id) { if (!silent) toast('还没配置：填 token 后点「创建空间」'); return false; }
+  beginSync();
+  try {
+    const pulled = await gistPull(c);
+    await gistPush(c, false);
+    DB.cfg.gistLast = Date.now();
+    DB.saveCfg();
+    endSync();
+    if (!silent) toast(pulled ? '同步完成，收到 ' + pulled + ' 条新记录' : '同步完成，已是最新');
+    return true;
+  } catch (e) {
+    endSync();
+    setTip('同步失败', 'err');
+    if (!silent) toast('同步失败：' + errMsg(e), 4800);
+    return false;
+  }
+}
+
+async function gistCreate() {
+  const token = ($('#cfgGistToken').value || '').trim();
+  if (!token) { toast('先填 token'); return; }
+  if (token.indexOf('|') >= 0) { applyGistConfig(token); return; }
+  if (!confirm('会在你的 GitHub 上创建一个私密 gist 存数据（不公开、不进搜索）。确定？')) return;
+  try {
+    const files = {};
+    files[GIST_FILE] = { content: JSON.stringify({ v: 1, at: Date.now(), ops: DB.ops }) };
+    const g = await fetchJSON(GH_API + '/gists', {
+      method: 'POST',
+      headers: gistHeaders({ token: token }),
+      body: JSON.stringify({ description: GIST_MARK, public: false, files: files })
+    }, 30000);
+    DB.cfg.gistToken = token;
+    DB.cfg.gistId = g.id;
+    DB.cfg.gistEtag = '';
+    DB.cfg.mode = 'gist';
+    DB.saveCfg();
+    markPushed(DB.ops.map(o => o.id));
+    $('#cfgGistId').value = g.id;
+    renderSyncInfo();
+    startAutoSync();
+    toast('空间已创建，点「复制」拿到配置串');
+  } catch (e) {
+    toast('创建失败：' + errMsg(e), 5000);
+  }
+}
+
+async function gistTest() {
+  const token = ($('#cfgGistToken').value || '').trim();
+  const id = ($('#cfgGistId').value || '').trim();
+  if (token.indexOf('|') >= 0) { applyGistConfig(token); return; }
+  if (!token) { toast('先填 token'); return; }
+  if (!id) { gistCreate(); return; }
+  try {
+    const r = await gistRead({ token: token, id: id });
+    DB.cfg.gistToken = token; DB.cfg.gistId = id; DB.cfg.mode = 'gist'; DB.saveCfg();
+    toast('连接成功 · 云端 ' + (r ? r.ops.length : 0) + ' 条记录');
+    setTip('已连接', 'ok');
+    startAutoSync();
+    gistSync(true);
+  } catch (e) {
+    toast('连接失败：' + errMsg(e), 5000);
+    setTip('无法连接', 'err');
+  }
+}
+
+function applyGistConfig(text) {
+  const parts = String(text || '').split('|');
+  if (parts.length < 2 || !parts[0].trim() || !parts[1].trim()) { toast('配置串格式不对'); return false; }
+  DB.cfg.gistToken = parts[0].trim();
+  DB.cfg.gistId = parts[1].trim();
+  DB.cfg.gistEtag = '';
+  DB.cfg.mode = 'gist';
+  DB.saveCfg();
+  $('#cfgGistToken').value = DB.cfg.gistToken;
+  $('#cfgGistId').value = DB.cfg.gistId;
+  renderSyncInfo();
+  startAutoSync();
+  toast('配置已导入，点「测试连接」');
+  return true;
+}
+
+/* ---- 局域网同步 ---- */
+async function lanSync(silent) {
+  const base = (DB.cfg.server || '').trim().replace(/\/+$/, '');
+  if (!base) { if (!silent) toast('请先填写同步服务地址'); return false; }
+  beginSync();
+  try {
+    const data = await fetchJSON(base + '/api/sync', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ lastSeq: DB.seq, deviceId: DB.dev, ops: DB.ops })
+    });
+    const added = mergeOps(data.ops || []);
+    DB.seq = num(data.seq, DB.seq);
+    DB.saveSeq();
+    DB.cfg.lastSync = Date.now();
+    DB.saveCfg();
+    endSync();
+    if (!silent) toast(added ? '同步完成，收到 ' + added + ' 条新记录' : '同步完成，已是最新');
+    return true;
+  } catch (e) {
+    endSync();
+    setTip('同步失败', 'err');
+    if (!silent) toast('同步失败：' + errMsg(e), 3600);
+    return false;
+  }
+}
+
+async function testConn() {
+  const base = ($('#cfgServer').value || '').trim().replace(/\/+$/, '');
+  if (!base) { toast('请先填写地址'); return; }
+  DB.cfg.server = base; DB.saveCfg();
+  try {
+    const d = await fetchJSON(base + '/api/ping', { method: 'GET' }, 8000);
+    toast('连接成功 · 服务端已有 ' + (d.ops || 0) + ' 条记录');
+    setTip('已连接', 'ok');
+    startAutoSync();
+  } catch (e) {
+    toast('连接失败：' + errMsg(e), 3600);
+    setTip('无法连接', 'err');
+  }
+}
+
+let autoTimer = 0;
+let syncTimer = 0;
+function scheduleSync(delay) {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncNow(true), delay || 1500);
+}
+
+function startAutoSync() {
+  clearInterval(autoTimer);
+  if (!DB.cfg.auto || !syncConfigured()) return;
+  autoTimer = setInterval(() => {
+    if (document.visibilityState === 'visible') syncNow(true);
+  }, syncMode() === 'gist' ? 60000 : 20000);
+  setTimeout(() => syncNow(true), 900);
+}
+
+/* ---------- 手动同步码 ---------- */
+function exportCode() {
+  const payload = { v: 1, type: 'tempered-glass-stock', at: Date.now(), dev: DB.dev, ops: DB.ops };
+  const code = b64e(JSON.stringify(payload));
+  $('#codeBox').value = code;
+  toast('已生成，点「直接发微信」或「复制」');
+  return code;
+}
+function importCode() {
+  const raw = ($('#codeBox').value || '').trim();
+  if (!raw) { toast('请先粘贴同步码'); return; }
+  let obj;
+  try { obj = JSON.parse(b64d(raw)); } catch (e) { toast('同步码格式不对'); return; }
+  if (!obj || !Array.isArray(obj.ops)) { toast('同步码里没有数据'); return; }
+  const n = mergeOps(obj.ops);
+  toast(n ? '导入成功，合并 ' + n + ' 条记录' : '已是最新，无需合并');
+}
+
+/* ---------- 文件导入导出 ---------- */
+function download(name, text) {
+  const blob = new Blob([text], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ---------- 事件绑定 ---------- */
+function bind() {
+  $$('#tabs button').forEach(b => b.onclick = () => {
+    state.view = b.dataset.v;
+    $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + state.view));
+    $('#btnAdd').style.display = state.view === 'stock' ? '' : 'none';
+  });
+
+  $('#btnAdd').onclick = () => openEdit(null);
+  $('#q').oninput = renderStock;
+  $('#sort').onchange = renderStock;
+
+  $('#brandChips').onclick = e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    state.brand = b.dataset.b || '';
+    renderChips(); renderStock();
+  };
+
+  $('#stockList').onclick = e => {
+    const seed = e.target.closest('#btnSeed');
+    if (seed) { seedData(); return; }
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const act = btn.dataset.act;
+    if (act === 'edit') { openEdit(id); return; }
+    state.kind = act === 'in' ? 'in' : 'out';
+    state.pick = id;
+    $$('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.v === 'move'));
+    $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-move'));
+    state.view = 'move';
+    $('#btnAdd').style.display = 'none';
+    renderKindLabels(); renderPick();
+    setTimeout(() => { $('#mvQty').focus(); $('#mvQty').select(); }, 80);
+  };
+
+  $('#kindSeg').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.kind = b.dataset.k;
+    renderKindLabels();
+    if (state.kind === 'adjust') {
+      const s = state.pick ? VIEW.skus.get(state.pick) : null;
+      if (s) $('#mvQty').value = s.stock;
+      $('#qtyLabel').textContent = '盘点后实际数量';
+    }
+  };
+
+  $('#logSeg').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.logFilter = b.dataset.f;
+    renderKindLabels(); renderLog();
+  };
+
+  $('#mvSearch').oninput = e => renderSuggest(e.target.value);
+  $('#mvSearch').onfocus = e => renderSuggest(e.target.value);
+  $('#mvSearch').onblur = () => setTimeout(() => $('#mvSuggest').classList.remove('show'), 180);
+  $('#mvSuggest').onmousedown = e => {
+    const d = e.target.closest('div[data-id]');
+    if (!d) return;
+    state.pick = d.dataset.id;
+    $('#mvSearch').value = '';
+    $('#mvSuggest').classList.remove('show');
+    renderPick();
+    const s = VIEW.skus.get(state.pick);
+    if (s) {
+      if (num(s.price, 0)) $('#mvPrice').value = s.price;
+      if (state.kind === 'adjust') $('#mvQty').value = s.stock;
+    }
+  };
+  $('#btnMove').onclick = submitMove;
+
+  $('#btnQuickSync').onclick = () => { if (syncConfigured()) syncNow(false); else openSyncTab(); };
+  function openSyncTab() {
+    state.view = 'sync';
+    $$('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.v === 'sync'));
+    $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-sync'));
+    $('#btnAdd').style.display = 'none';
+  }
+  window.__openSyncTab = openSyncTab;
+
+  $('#cfgServer').onchange = () => { DB.cfg.server = $('#cfgServer').value.trim().replace(/\/+$/, ''); DB.saveCfg(); startAutoSync(); };
+  $('#btnTest').onclick = testConn;
+  $('#btnSyncNow').onclick = () => syncNow(false);
+
+  $('#modeSeg').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    DB.cfg.mode = b.dataset.m;
+    DB.saveCfg();
+    renderSyncInfo();
+    startAutoSync();
+  };
+  $('#cfgGistToken').onchange = () => {
+    const v = ($('#cfgGistToken').value || '').trim();
+    if (v.indexOf('|') >= 0) { applyGistConfig(v); return; }
+    DB.cfg.gistToken = v;
+    DB.saveCfg();
+    startAutoSync();
+  };
+  $('#cfgGistId').onchange = () => {
+    DB.cfg.gistId = ($('#cfgGistId').value || '').trim();
+    DB.cfg.gistEtag = '';
+    DB.saveCfg();
+    startAutoSync();
+  };
+  $('#btnGistCreate').onclick = gistCreate;
+  $('#btnGistTest').onclick = gistTest;
+  $('#btnGistSync').onclick = () => syncNow(false);
+  $('#btnGistCopy').onclick = async () => {
+    const c = gistCfg();
+    if (!c.token || !c.id) { toast('先点「创建空间」'); return; }
+    const s = c.token + '|' + c.id;
+    try { await navigator.clipboard.writeText(s); toast('已复制，发到另一台手机粘进 token 框'); }
+    catch (e) { $('#cfgGistToken').value = s; $('#cfgGistToken').select(); toast('已填进 token 框，请手动复制'); }
+  };
+
+  $('#btnExportCode').onclick = exportCode;
+  $('#btnShareCode').onclick = async () => {
+    let v = $('#codeBox').value;
+    if (!v) v = exportCode();
+    if (!v) return;
+    if (navigator.share) {
+      try { await navigator.share({ title: '钢化膜库存', text: v }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(v); toast('已复制，去微信粘贴发给另一台'); }
+    catch (e) { $('#codeBox').select(); toast('请手动复制（已全选）'); }
+  };
+  $('#btnImportCode').onclick = importCode;
+  $('#btnCopyCode').onclick = async () => {
+    const v = $('#codeBox').value;
+    if (!v) { toast('先生成同步码'); return; }
+    try { await navigator.clipboard.writeText(v); toast('已复制'); }
+    catch (e) { $('#codeBox').select(); toast('请手动复制（已全选）'); }
+  };
+
+  $('#btnExportFile').onclick = () => {
+    download('钢化膜库存-' + fmtFull(Date.now()).replace(/[: ]/g, '') + '.json',
+      JSON.stringify({ v: 1, type: 'tempered-glass-stock', at: Date.now(), dev: DB.dev, ops: DB.ops }, null, 1));
+    toast('已导出');
+  };
+  $('#btnImportFile').onclick = () => $('#fileInput').click();
+  $('#fileInput').onchange = () => {
+    const f = $('#fileInput').files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const obj = JSON.parse(r.result);
+        if (!obj || !Array.isArray(obj.ops)) throw new Error('文件里没有 ops');
+        const n = mergeOps(obj.ops);
+        toast(n ? '导入成功，合并 ' + n + ' 条' : '已是最新');
+      } catch (e) { toast('导入失败：' + e.message, 3200); }
+      $('#fileInput').value = '';
+    };
+    r.readAsText(f, 'utf-8');
+  };
+
+  $('#btnClear').onclick = () => {
+    if (!confirm('将清空本机所有型号和流水（其他设备不受影响）。\n确定吗？')) return;
+    if (!confirm('再次确认：此操作不可撤销，建议先导出备份。')) return;
+    DB.ops = []; DB.seq = 0; DB.saveOps(); DB.saveSeq();
+    project(); renderAll();
+    toast('已清空');
+  };
+
+  $('#modal').onclick = e => { if (e.target.id === 'modal') closeSheet(); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && syncConfigured()) syncNow(true); });
+}
+
+/* ---------- 示例数据 ---------- */
+function seedData() {
+  if (!confirm('将载入 8 个示例型号和若干流水，方便先看效果。继续？')) return;
+  const demo = [
+    ['闪魔', 'iPhone 15 Pro', '高清防指纹 0.33mm', 12.9, 5.2, 6, 120],
+    ['闪魔', 'iPhone 15 Pro Max', '高清防指纹 0.33mm', 14.9, 6.1, 6, 100],
+    ['倍思', '华为 Mate 60 Pro', '全屏高清 0.25mm', 15.9, 6.8, 5, 80],
+    ['倍思', '小米 14', '磨砂防窥 0.33mm', 19.9, 8.5, 5, 60],
+    ['图拉斯', 'iPhone 14 / 13', '康宁玻璃 0.2mm', 29.9, 13.0, 4, 50],
+    ['绿联', 'iPad Air 5', '类纸膜 0.15mm', 25.9, 11.0, 3, 40],
+    ['图拉斯', '三星 S24 Ultra', '高清防指纹 0.3mm', 22.9, 9.9, 4, 35],
+    ['闪魔', 'Redmi K70', '全屏高清 0.33mm', 9.9, 3.8, 8, 150]
+  ];
+  const now = Date.now();
+  demo.forEach((d, i) => {
+    const id = uid();
+    pushOp('sku.put', { id: id, brand: d[0], model: d[1], spec: d[2], price: d[3], cost: d[4], warn: d[5], barcode: '', note: '', createdAt: now - 86400000 + i * 1000 });
+    pushOp('move', { id: uid(), sku: id, kind: 'in', qty: d[6], price: d[4], note: '首批入库', at: now - 86000000 + i * 1000, dev: DB.dev });
+    const outN = Math.floor(d[6] * (0.15 + Math.random() * 0.5));
+    if (outN > 0) pushOp('move', { id: uid(), sku: id, kind: 'out', qty: outN, price: d[3], note: '门店零售', at: now - 3600000 + i * 60000, dev: DB.dev });
+  });
+  project(); renderAll();
+  toast('示例数据已载入');
+}
+
+/* ---------- 启动 ---------- */
+bind();
+project();
+renderAll();
+startAutoSync();
+
+
+</script>
+</body>
+</html>
