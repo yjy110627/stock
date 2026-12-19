@@ -140,6 +140,30 @@ main{padding:12px 14px 24px}
 .sku .ops button:active{background:#e5e7eb}
 .sku .ops .out{background:#eff6ff;color:#1d4ed8}
 .sku .ops .in{background:#f0fdf4;color:#15803d}
+
+/* ---- 机型分组卡片 ---- */
+.mc{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.mc-hd{display:flex;align-items:center;gap:9px;padding:11px 13px 8px;user-select:none}
+.mc-arrow{width:16px;flex:0 0 auto;color:var(--ink3);font-size:11px;transition:transform .18s;text-align:center}
+.mc.open .mc-arrow{transform:rotate(90deg)}
+.mc-name{flex:1;min-width:0;font-size:15px;font-weight:650;word-break:break-word;line-height:1.35}
+.mc-sum{flex:0 0 auto;text-align:right}
+.mc-sum b{font-size:21px;font-weight:750;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1}
+.mc-sum span{display:block;font-size:10px;color:var(--ink3);margin-top:1px}
+.mc-sum.low b{color:var(--warn)}
+.mc-sub{padding:0 13px 9px 38px;font-size:11.5px;color:var(--ink3);display:flex;gap:11px;flex-wrap:wrap}
+.mc-body{display:none;border-top:1px solid #f2f3f6}
+.mc.open .mc-body{display:block}
+.vr{display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid #f6f7f9}
+.vr:active{background:#f8f9fb}
+.vr-info{flex:1;min-width:0}
+.vr-info b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.vr-info small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.vr-q{flex:0 0 auto;min-width:40px;text-align:right;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.vr-q.low{color:var(--warn)}
+.vr-o{flex:0 0 auto;min-width:34px;text-align:right;font-size:11px;color:var(--ink3)}
+.mc-add{padding:10px;text-align:center;font-size:13px;color:var(--pri);font-weight:550;border-top:1px solid #f2f3f6}
+.mc-add:active{background:#eff6ff}
 .empty{text-align:center;padding:48px 20px;color:var(--ink3)}
 .empty .big{font-size:40px;margin-bottom:10px;opacity:.5}
 .empty p{margin:0 0 14px;font-size:14px}
@@ -270,18 +294,18 @@ button.danger{background:#fef2f2;color:var(--warn);padding:10px 15px;border-radi
   <!-- ========== 库存 ========== -->
   <section class="view on" id="view-stock">
     <div class="stats">
-      <div class="stat"><b id="stSku">0</b><span>型号数</span></div>
+      <div class="stat"><b id="stSku">0</b><span>机型数</span></div>
       <div class="stat ok"><b id="stStock">0</b><span>总剩余</span></div>
       <div class="stat"><b id="stOut">0</b><span>已出库</span></div>
-      <div class="stat warn"><b id="stWarn">0</b><span>待补货</span></div>
+      <div class="stat warn"><b id="stWarn">0</b><span>缺货品牌</span></div>
     </div>
     <div class="toolbar">
-      <input id="q" placeholder="搜索 品牌 / 型号 / 规格" autocomplete="off">
+      <input id="q" placeholder="搜机型 / 品牌 / 规格" autocomplete="off">
       <select id="sort">
         <option value="time">最近更新</option>
         <option value="stock">剩余最少</option>
         <option value="out">出货最多</option>
-        <option value="brand">品牌型号</option>
+        <option value="brand">机型排序</option>
       </select>
     </div>
     <div class="chips" id="brandChips"></div>
@@ -514,6 +538,8 @@ function project() {
       map.set(op.data.id, merged);
     } else if (op.type === 'move') {
       moveById.set(op.data.id, op.data);
+      const ms = map.get(op.data.sku);
+      if (ms && op.t > (ms._t || 0)) ms._t = op.t;
     }
   }
   const moves = Array.from(moveById.values());
@@ -544,6 +570,10 @@ function project() {
 /* ---------- 状态 ---------- */
 const state = { view: 'stock', brand: '', sort: 'time', kind: 'out', pick: null, logFilter: 'all', syncing: false };
 
+/* 机型的折叠状态，记住用户展开/收起了哪些 */
+const COLLAPSED = lsGet('gm.collapsed.v1', {});
+function saveCollapsed() { lsSet('gm.collapsed.v1', COLLAPSED); }
+
 /* ---------- 渲染：库存 ---------- */
 function liveSkus() {
   const out = [];
@@ -552,76 +582,176 @@ function liveSkus() {
 }
 
 function renderStats() {
-  $('#stSku').textContent = STAT.skuCount;
-  $('#stStock').textContent = STAT.stock;
-  $('#stOut').textContent = STAT.out;
-  $('#stWarn').textContent = STAT.warn;
+  const models = new Set();
+  let stock = 0, out = 0, warn = 0;
+  VIEW.skus.forEach(s => {
+    if (s._del) return;
+    models.add((s.model || '未分类').trim());
+    stock += s.stock;
+    out += s.out;
+    if (s.stock <= num(s.warn, 5)) warn++;
+  });
+  $('#stSku').textContent = models.size;
+  $('#stStock').textContent = stock;
+  $('#stOut').textContent = out;
+  $('#stWarn').textContent = warn;
   const b = $('#pendingBadge');
-  if (STAT.warn > 0) { b.textContent = STAT.warn; b.classList.add('show'); } else b.classList.remove('show');
+  if (warn > 0) { b.textContent = warn; b.classList.add('show'); } else b.classList.remove('show');
 }
 
 function renderChips() {
   const set = new Set();
   liveSkus().forEach(s => { if (s.brand) set.add(s.brand); });
   const brands = Array.from(set).sort((a, b) => a.localeCompare(b, 'zh'));
-  let html = '<button class="chip' + (state.brand === '' ? ' on' : '') + '" data-b="">全部型号</button>';
+  let html = '<button class="chip' + (state.brand === '' ? ' on' : '') + '" data-b="">全部品牌</button>';
   brands.forEach(b => {
     html += '<button class="chip' + (state.brand === b ? ' on' : '') + '" data-b="' + esc(b) + '">' + esc(b) + '</button>';
   });
   $('#brandChips').innerHTML = html;
 }
 
+/* 按机型分组：一个机型一张卡，卡里列出各品牌 */
 function renderStock() {
   const q = ($('#q').value || '').trim().toLowerCase();
-  let items = liveSkus().filter(s => {
-    if (state.brand && s.brand !== state.brand) return false;
-    if (!q) return true;
-    return (s.brand || '').toLowerCase().indexOf(q) >= 0
-      || (s.model || '').toLowerCase().indexOf(q) >= 0
-      || (s.spec || '').toLowerCase().indexOf(q) >= 0
-      || (s.barcode || '').toLowerCase().indexOf(q) >= 0;
-  });
   const sort = $('#sort').value;
-  items.sort((a, b) => {
+  const brandFilter = state.brand;
+
+  const groups = new Map();
+  liveSkus().forEach(s => {
+    const key = (s.model || '未分类').trim() || '未分类';
+    let g = groups.get(key);
+    if (!g) { g = { model: key, items: [], t: 0 }; groups.set(key, g); }
+    g.items.push(s);
+    if ((s._t || 0) > g.t) g.t = s._t || 0;
+  });
+
+  const rows = [];
+  groups.forEach(g => {
+    let items = brandFilter ? g.items.filter(s => s.brand === brandFilter) : g.items.slice();
+    if (!items.length) return;
+    if (q) {
+      const modelHit = g.model.toLowerCase().indexOf(q) >= 0;
+      if (!modelHit) {
+        items = items.filter(s =>
+          (s.brand || '').toLowerCase().indexOf(q) >= 0 ||
+          (s.spec || '').toLowerCase().indexOf(q) >= 0 ||
+          (s.barcode || '').toLowerCase().indexOf(q) >= 0);
+      }
+      if (!items.length) return;
+    }
+    let st = 0, ou = 0, inn = 0, low = false;
+    items.forEach(s => {
+      st += s.stock; ou += s.out; inn += s.in;
+      if (s.stock <= num(s.warn, 5)) low = true;
+    });
+    rows.push({ model: g.model, items: items, stock: st, out: ou, in: inn, low: low, t: g.t });
+  });
+
+  rows.sort((a, b) => {
     if (sort === 'stock') return a.stock - b.stock;
     if (sort === 'out') return b.out - a.out;
-    if (sort === 'brand') return (a.brand || '').localeCompare(b.brand || '', 'zh') || (a.model || '').localeCompare(b.model || '', 'zh');
-    return (b._t || 0) - (a._t || 0);
+    if (sort === 'brand') return a.model.localeCompare(b.model, 'zh');
+    return b.t - a.t;
   });
 
   const box = $('#stockList');
-  if (!items.length) {
+  if (!rows.length) {
     box.innerHTML = '<div class="empty"><div class="big">▦</div><p>' +
-      (DB.ops.length ? '没有匹配的型号' : '还没有录入任何钢化膜型号') +
+      (DB.ops.length ? '没有匹配的机型' : '还没有录入任何钢化膜型号') +
       '</p><button class="ghost" id="btnSeed">载入示例数据</button></div>';
     return;
   }
+
   let html = '';
-  items.forEach(s => {
-    const warn = num(s.warn, 5);
-    const low = s.stock <= warn;
-    const total = Math.max(s.in, s.stock, 1);
-    const pct = Math.max(0, Math.min(100, Math.round(s.stock / total * 100)));
-    html += '<div class="sku' + (low ? ' low' : '') + '">' +
-      '<div class="hd"><div class="nm">' +
-      (s.brand ? '<span class="b">' + esc(s.brand) + '</span>' : '') +
-      '<div class="m">' + esc(s.model || '未命名型号') + '</div>' +
-      '<div class="sp">' + esc(s.spec || '—') + (num(s.price, 0) ? ' · ￥' + money(s.price) : '') + '</div>' +
-      '</div><div class="qty' + (low ? ' low' : '') + '"><b>' + s.stock + '</b><span>剩余</span></div></div>' +
-      '<div class="bar"><i class="' + (low ? 'low' : '') + '" style="width:' + pct + '%"></i></div>' +
-      '<div class="meta">' +
-      '<div>已出库 <em>' + s.out + '</em></div>' +
-      '<div>累计入库 <em>' + s.in + '</em></div>' +
-      (s.adj ? '<div>盘点调整 <em>' + (s.adj > 0 ? '+' : '') + s.adj + '</em></div>' : '') +
-      (s.barcode ? '<div>条码 <em>' + esc(s.barcode) + '</em></div>' : '') +
+  rows.forEach(g => {
+    const open = COLLAPSED[g.model] !== 1;
+    html += '<div class="mc' + (open ? ' open' : '') + '" data-model="' + esc(g.model) + '">' +
+      '<div class="mc-hd" data-act="toggle">' +
+      '<div class="mc-arrow">▶</div>' +
+      '<div class="mc-name">' + esc(g.model) + '</div>' +
+      '<div class="mc-sum' + (g.low ? ' low' : '') + '"><b>' + g.stock + '</b><span>剩余</span></div>' +
       '</div>' +
-      '<div class="ops">' +
-      '<button class="out" data-act="out" data-id="' + esc(s.id) + '">出库</button>' +
-      '<button class="in" data-act="in" data-id="' + esc(s.id) + '">入库</button>' +
-      '<button data-act="edit" data-id="' + esc(s.id) + '">编辑</button>' +
-      '</div></div>';
+      '<div class="mc-sub"><span>' + g.items.length + ' 个品牌</span><span>已出 ' + g.out + '</span><span>累计入库 ' + g.in + '</span></div>' +
+      '<div class="mc-body">';
+    g.items.slice().sort((a, b) => b.stock - a.stock).forEach(s => {
+      const l = s.stock <= num(s.warn, 5);
+      html += '<div class="vr" data-act="sku" data-id="' + esc(s.id) + '">' +
+        '<div class="vr-info"><b>' + esc(s.brand || '未标品牌') + '</b><small>' +
+        esc(s.spec || '未填规格') + (num(s.price, 0) ? ' · ￥' + money(s.price) : '') + '</small></div>' +
+        '<div class="vr-q' + (l ? ' low' : '') + '">' + s.stock + '</div>' +
+        '<div class="vr-o">出 ' + s.out + '</div>' +
+        '</div>';
+    });
+    html += '<div class="mc-add" data-act="add" data-model="' + esc(g.model) + '">＋ 给这个机型加品牌</div>';
+    html += '</div></div>';
   });
   box.innerHTML = html;
+}
+
+/* 点某一行品牌 -> 快捷操作面板 */
+function openSkuPanel(id) {
+  const s = VIEW.skus.get(id);
+  if (!s) return;
+  openSheet(
+    '<h2>' + esc((s.brand ? s.brand + ' · ' : '') + s.model) + '</h2>' +
+    '<div class="hint" style="margin:-6px 0 13px">' + esc(s.spec || '未填规格') +
+    ' · 剩 <b style="color:#1f2328">' + s.stock + '</b> 件 · 已出 ' + s.out +
+    (num(s.price, 0) ? ' · ￥' + money(s.price) : '') + '</div>' +
+    '<div class="field-row">' +
+    '<div class="field"><label>数量</label><input id="opQty" type="number" inputmode="numeric" value="1"></div>' +
+    '<div class="field"><label>单价（可选）</label><input id="opPrice" type="number" inputmode="decimal" step="0.01" value="' + (num(s.price, 0) || '') + '"></div>' +
+    '</div>' +
+    '<div class="row">' +
+    '<button class="ghost" id="opIn" style="flex:1">入库</button>' +
+    '<button class="primary" id="opOut" style="flex:1">出库</button>' +
+    '</div>' +
+    '<div class="field" style="margin-top:14px;padding-top:13px;border-top:1px dashed #eceef2">' +
+    '<label>盘点：实际清点数量</label>' +
+    '<div class="row">' +
+    '<input id="opTarget" type="number" inputmode="numeric" value="' + s.stock + '" style="flex:1">' +
+    '<button class="ghost" id="opAdjust" style="flex:0 0 auto;min-width:96px">确认盘点</button>' +
+    '</div></div>' +
+    '<div class="row" style="margin-top:12px">' +
+    '<button class="ghost" id="opEdit" style="flex:1">编辑资料</button>' +
+    '<button class="danger" id="opDel" style="flex:1">删除</button>' +
+    '</div>'
+  );
+  $('#opOut').onclick = () => doMove(id, 'out');
+  $('#opIn').onclick = () => doMove(id, 'in');
+  $('#opAdjust').onclick = () => doAdjust(id);
+  $('#opEdit').onclick = () => { closeSheet(); openEdit(id); };
+  $('#opDel').onclick = () => { closeSheet(); delSku(id); };
+  setTimeout(() => { const e = $('#opQty'); if (e) { e.focus(); e.select(); } }, 90);
+}
+
+function doMove(id, kind) {
+  const s = VIEW.skus.get(id);
+  if (!s) return;
+  const qty = num($('#opQty').value, 0);
+  const price = num($('#opPrice').value, 0);
+  if (!(qty > 0)) { toast('数量要大于 0'); return; }
+  if (kind === 'out' && qty > s.stock) {
+    if (!confirm('「' + (s.brand || '') + ' ' + s.model + '」只剩 ' + s.stock + ' 件，要出 ' + qty + ' 件吗？\n继续会变成负数。')) return;
+  }
+  pushOp('move', { id: uid(), sku: id, kind: kind, qty: qty, price: price, note: '', at: Date.now(), dev: DB.dev });
+  closeSheet();
+  project(); renderAll();
+  toast((kind === 'out' ? '已出库 ' : '已入库 ') + qty + ' 件 · 剩 ' + (VIEW.skus.get(id) || {}).stock);
+  if (DB.cfg.auto && syncConfigured()) scheduleSync(syncMode() === 'gist' ? 4000 : 1200);
+}
+
+function doAdjust(id) {
+  const s = VIEW.skus.get(id);
+  if (!s) return;
+  const target = num($('#opTarget').value, NaN);
+  if (!Number.isFinite(target) || target < 0) { toast('请输入实际清点的数量'); return; }
+  const diff = target - s.stock;
+  if (diff === 0) { toast('数量没有变化'); return; }
+  pushOp('move', { id: uid(), sku: id, kind: 'adjust', qty: diff, after: target, price: 0, note: '盘点调整', at: Date.now(), dev: DB.dev });
+  closeSheet();
+  project(); renderAll();
+  toast('盘点完成，调整 ' + (diff > 0 ? '+' : '') + diff + ' 件');
+  if (DB.cfg.auto && syncConfigured()) scheduleSync(syncMode() === 'gist' ? 4000 : 1200);
 }
 
 /* ---------- 渲染：出入库 ---------- */
@@ -761,13 +891,15 @@ function renderAll() {
 function openSheet(html) { $('#modalSheet').innerHTML = html; $('#modal').classList.add('show'); }
 function closeSheet() { $('#modal').classList.remove('show'); $('#modalSheet').innerHTML = ''; }
 
-function openEdit(id) {
+function openEdit(id, presetModel) {
   const s = id ? VIEW.skus.get(id) : null;
+  const preset = s ? (s.model || '') : (presetModel || '');
+  const title = s ? '编辑资料' : (presetModel ? '给「' + esc(presetModel) + '」加品牌' : '新增品牌 / 机型');
   openSheet(
-    '<h2>' + (s ? '编辑型号' : '新增型号') + '</h2>' +
+    '<h2>' + title + '</h2>' +
     '<div class="field-row">' +
     '<div class="field"><label>品牌</label><input id="f_brand" placeholder="闪魔 / 倍思 / 图拉斯" value="' + esc(s ? s.brand : '') + '"></div>' +
-    '<div class="field"><label>适配机型</label><input id="f_model" placeholder="iPhone 15 Pro" value="' + esc(s ? s.model : '') + '"></div>' +
+    '<div class="field"><label>适配机型</label><input id="f_model" placeholder="iPhone 15 Pro" value="' + esc(preset) + '"></div>' +
     '</div>' +
     '<div class="field"><label>规格</label><input id="f_spec" placeholder="高清防指纹 0.33mm" value="' + esc(s ? s.spec : '') + '"></div>' +
     '<div class="field-row">' +
@@ -1177,19 +1309,22 @@ function bind() {
   $('#stockList').onclick = e => {
     const seed = e.target.closest('#btnSeed');
     if (seed) { seedData(); return; }
-    const btn = e.target.closest('button[data-act]');
-    if (!btn) return;
-    const id = btn.dataset.id;
-    const act = btn.dataset.act;
-    if (act === 'edit') { openEdit(id); return; }
-    state.kind = act === 'in' ? 'in' : 'out';
-    state.pick = id;
-    $$('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.v === 'move'));
-    $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-move'));
-    state.view = 'move';
-    $('#btnAdd').style.display = 'none';
-    renderKindLabels(); renderPick();
-    setTimeout(() => { $('#mvQty').focus(); $('#mvQty').select(); }, 80);
+
+    const add = e.target.closest('[data-act="add"]');
+    if (add) { openEdit(null, add.dataset.model); return; }
+
+    const vr = e.target.closest('[data-act="sku"]');
+    if (vr) { openSkuPanel(vr.dataset.id); return; }
+
+    const hd = e.target.closest('[data-act="toggle"]');
+    if (hd) {
+      const card = hd.closest('.mc');
+      if (!card) return;
+      const m = card.dataset.model;
+      if (COLLAPSED[m] === 1) delete COLLAPSED[m]; else COLLAPSED[m] = 1;
+      card.classList.toggle('open');
+      saveCollapsed();
+    }
   };
 
   $('#kindSeg').onclick = e => {
