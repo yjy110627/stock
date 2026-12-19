@@ -908,7 +908,9 @@ function openEdit(id, presetModel) {
     '<div class="field"><label>预警线</label><input id="f_warn" type="number" inputmode="numeric" placeholder="5" value="' + esc(s ? s.warn : 5) + '"></div>' +
     '</div>' +
     '<div class="field"><label>条码 / 货号</label><input id="f_barcode" placeholder="可选" value="' + esc(s ? s.barcode : '') + '"></div>' +
-    (!s ? '<div class="field"><label>首批入库数量</label><input id="f_init" type="number" inputmode="numeric" placeholder="0" value=""></div>' : '') +
+    (s
+      ? '<div class="field"><label>当前库存 · 直接改数字</label><input id="f_stock" type="number" inputmode="numeric" min="0" value="' + s.stock + '"><div class="hint" style="margin-top:5px">改成实际清点的数量，保存后会自动记一笔「盘点调整」到流水里</div></div>'
+      : '<div class="field"><label>首批入库数量</label><input id="f_init" type="number" inputmode="numeric" placeholder="0" value=""></div>') +
     '<div class="field"><label>备注</label><input id="f_note" placeholder="可选" value="' + esc(s ? s.note : '') + '"></div>' +
     '<div class="actions">' +
     (s ? '<button class="danger" id="btnDel">删除</button>' : '') +
@@ -1051,6 +1053,40 @@ function gistHeaders(c) {
     'content-type': 'application/json'
   };
 }
+
+/* gzip 压缩：gist 单文件超过 1MB 会被截断，压一下能把容量放大 4~5 倍 */
+const CAN_GZ = (typeof CompressionStream !== 'undefined' && typeof DecompressionStream !== 'undefined');
+
+async function gzEncode(str) {
+  const stream = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  let bin = '';
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  }
+  return btoa(bin);
+}
+
+async function gzDecode(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return await new Response(stream).text();
+}
+
+/* 把云端文本还原成 { ops: [...] }，同时兼容老的不压缩格式 */
+async function gistParse(text) {
+  let obj = null;
+  try { obj = JSON.parse(text); } catch (e) { return { ops: [] }; }
+  if (!obj) return { ops: [] };
+  if (obj.gz) {
+    try { obj = JSON.parse(await gzDecode(obj.gz)); }
+    catch (e) { return { ops: [] }; }
+  }
+  return { ops: obj && Array.isArray(obj.ops) ? obj.ops : [] };
+}
 function beginSync() { state.syncing = true; $('#btnQuickSync').classList.add('spin'); renderSyncInfo(); }
 function endSync() { state.syncing = false; $('#btnQuickSync').classList.remove('spin'); renderSyncInfo(); }
 function errMsg(e) { return (e && e.message ? e.message : String(e)).slice(0, 220); }
@@ -1086,9 +1122,8 @@ async function gistRead(c) {
       const r2 = await fetch(f.raw_url, { headers: { Authorization: 'Bearer ' + c.token } });
       text = await r2.text();
     }
-    let obj = null;
-    try { obj = JSON.parse(text); } catch (e) {}
-    return { ops: obj && Array.isArray(obj.ops) ? obj.ops : [], gist: g };
+    const parsed = await gistParse(text);
+    return { ops: parsed.ops, gist: g };
   } finally { clearTimeout(timer); }
 }
 
@@ -1103,9 +1138,14 @@ async function gistPull(c) {
 async function gistPush(c, force) {
   const pending = DB.ops.filter(o => !PUSHED.has(o.id));
   if (!pending.length && !force) return 0;
-  const payload = { v: 1, at: Date.now(), dev: DB.dev, ops: DB.ops };
+  const payload = JSON.stringify({ v: 2, at: Date.now(), dev: DB.dev, ops: DB.ops });
+  let content = payload;
+  if (CAN_GZ) {
+    try { content = JSON.stringify({ v: 2, gz: await gzEncode(payload) }); }
+    catch (e) { content = payload; }
+  }
   const body = {};
-  body[GIST_FILE] = { content: JSON.stringify(payload) };
+  body[GIST_FILE] = { content: content };
   await fetchJSON(GH_API + '/gists/' + encodeURIComponent(c.id), {
     method: 'PATCH',
     headers: gistHeaders(c),
